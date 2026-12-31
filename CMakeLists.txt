@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.20)
+project(abrain_cpp LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+add_compile_options(-Wall -Wextra -Werror)
+include_directories(${CMAKE_SOURCE_DIR}/src)
+
+add_executable(test_event_bus tests/test_event_bus.cpp)
+add_executable(smoke_minimal_loop tests/smoke_minimal_loop.cpp)
+
+enable_testing()
+add_test(NAME test_event_bus COMMAND test_event_bus)
+add_test(NAME smoke_minimal_loop COMMAND smoke_minimal_loop)

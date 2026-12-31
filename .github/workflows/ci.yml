@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (C++20, -Wall -Wextra -Werror)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Unit tests + smoke
+        run: ctest --test-dir build --output-on-failure
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: abrain-cpp-build
+          path: |
+            build/test_event_bus
+            build/smoke_minimal_loop
+            docs/STATE.md
+            docs/LOG.md

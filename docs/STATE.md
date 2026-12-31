@@ -20,39 +20,41 @@ M0 边界与脚手架：定义事件/脉冲接口、时间戳、调质广播、�
 - [x] docs/event_protocol.md：事件/脉冲/时间戳/调质/记忆协议（最小版）
 - [x] .github/workflows/ci.yml：构建 + 单测 + smoke + artifact
 - [x] 最小事件总线 + 单测 + smoke（C++20 仅标准库，命名空间 abrain）
-- [x] 推送到 GitHub：`Eric-hyc/abrain.cpp` main，首提交 `2d3d82f`（2026-12-31）。原仓 `Eric-hyc/NeuroCanvas` 已建未推，废弃待手动删除（MCP 无删仓接口）。
-- [ ] CI 绿：推送已触发 Actions，但 GitHub MCP 无 Actions 查询接口，需用户在 Actions 页核验（或粘贴日志）。
+- [x] 推送到 GitHub：`Eric-hyc/abrain.cpp` main，首提交 `2d3d82f`。原仓 `Eric-hyc/NeuroCanvas` 已建未推，废弃待手动删除（MCP 无删仓接口）。
+- [ ] CI 绿：匿名 curl 查 Actions 对私有仓返回 404，MCP 也无 Actions 接口；需用户公开仓库或提供 Token，或在 Actions 页核验。
 - [x] 虚拟环境占位模块（sim/env/room.hpp 接口占位；画布/对话对象留 M1）
 
 ### 下一步
-1. 用户核验 Actions CI 绿（或粘贴日志）→ M0 收尾。
+1. 确认 CI 绿（公开仓 / Token / Actions 页）→ M0 收尾。
 2. M1 第一个小 PR：虚拟视网膜（中心周边 + 变化才发事件）单模块 + 单测。
 
 ## 已完成
-- 2026-12-31：空工作区确认；目录骨架；事件协议文档；最小事件总线与测试；CI 草案；Python→C++ 迁移；改名 abrain.cpp 并推送。
+- 2026-12-31：骨架、事件协议、最小事件总线与测试、CI、Python→C++ 迁移、改名 abrain.cpp 并推送；沙箱装好 curl+python3 并实测 API。
 
 ## 进行中
 - M0 脚手架（待 CI 验证）。
 
 ## 阻塞
-- CI 状态无法经 MCP 查询：需用户在 Actions 页核验或粘贴日志。
+- CI 状态：私有仓匿名 API 404，MCP 无 Actions 接口。需公开仓或 Token。
 - 本地 proot 无 git/g++/cmake：本地只编辑/轻量静态检查，CI 为唯一门禁。
-- 原仓 NeuroCanvas 删除：MCP 无删仓接口，待用户在 GitHub 网页手动删除。
+- 原仓 NeuroCanvas 删除：MCP 无删仓接口，待用户手动删除。
 
 ## 关键决策
 - D1（已被 D5 取代）：曾选 Python 3.11+；后改 C++。
-- D2：时间戳用整数 tick（仿真时钟），不直接用墙钟；事件信封必带 `tick`、`source`、`kind`、`payload`、`causal_id`。跨模态绑定靠 `causal_id` + tick 窗口。
+- D2：时间戳用整数 tick（仿真时钟），不直接用墙钟；事件信封必带 `tick`、`source`、`kind`、`payload`、`causal_id`。
 - D3：无 GitHub 权限时先本地交付 + 提交说明，不假装已推送。
-- D4（已被 D7/D8 取代）：曾删除固定 sleep 节流。
-- D5：运行时语言 C++20、仅标准库；CMake + CTest，CI 用 g++/cmake；Python 文件全部删除。
-- D7（已被 D8 调整）：节流为每累计 3 次工具调用 `sleep 20`。
-- D8（硬规定）：节流改为 **每累计 2 次工具调用执行一次 `sleep 20`**（sleep 本身不计入计数），不得省略。项目改名 `abrain.cpp`：原仓 `Eric-hyc/NeuroCanvas` 废弃，改用 `Eric-hyc/abrain.cpp`；删除需用户网页手动操作（Settings → Delete）。
+- D4（已被 D7/D8/D9 取代）：曾删除固定 sleep 节流。
+- D5：运行时语言 C++20、仅标准库；CMake + CTest，CI 用 g++/cmake。
+- D7（已被 D8 调整）：每累计 3 次 `sleep 20`。
+- D8（已被 D9 调整）：每累计 2 次 `sleep 20`。项目改名 `abrain.cpp`。
+- D9（硬规定）：**每累计 2 次工具调用执行一次 `sleep 30`**（sleep 不计入计数，shell 超时须 ≥60s），不得省略。
+- D10：沙箱查 CI/仓库用 `curl -4` 调 `api.github.com` + `python3` 解析 JSON（无 jq）；raw.githubusercontent.com/Google 域名不通；步骤日志需管理员权限，靠 `logs` 分支兜底。装包先换清华源（arm64 main 缺失时回退官方 ports.ubuntu.com，HTTP 优先）。匿名 API 限额 60/h；私有仓匿名查 Actions 返回 404。
 
 ## 验收标准（M0）
-- CI 绿（构建 / 单测 / smoke / artifact）；事件协议文档可被实现者照着写代码；运行时零大模型调用。
+- CI 绿（构建 / 单测 / smoke / artifact）；运行时零大模型调用。
 
 ## 待用户提供信息
-1. Actions CI 结果（绿 / 日志粘贴）。
+1. CI 结果：公开 `abrain.cpp`、提供 Token（走 Secrets，不写进仓库），或贴 Actions 日志。
 2. 确认手动删除 `Eric-hyc/NeuroCanvas`。
 
 ## 交接摘要（给下一会话）

@@ -1,0 +1,41 @@
+[ 12%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[ 25%] Building CXX object CMakeFiles/test_retina.dir/tests/test_retina.cpp.o
+[ 37%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+[ 50%] Building CXX object CMakeFiles/test_cochlea.dir/tests/test_cochlea.cpp.o
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:36:55: error: missing terminating " character [-Werror]
+   36 |     if (retina.sample(f) != 1) { std::println(stderr, "FAIL: gaze-shifted fovea must fire
+      |                                                       ^
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:36:55: error: missing terminating " character
+   36 |     if (retina.sample(f) != 1) { std::println(stderr, "FAIL: gaze-shifted fovea must fire
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:37:1: error: missing terminating " character [-Werror]
+   37 | "); return 1; }
+      | ^
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:37:1: error: missing terminating " character
+   37 | "); return 1; }
+      | ^~~~~~~~~~~~~~~
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp: In function ‘int main()’:
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:38:62: error: expected ‘)’ before ‘;’ token
+   38 |     std::println("test_retina OK ({} events)", events.size());
+      |                                                              ^
+      |                                                              )
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:36:46: note: to match this ‘(’
+   36 |     if (retina.sample(f) != 1) { std::println(stderr, "FAIL: gaze-shifted fovea must fire
+      |                                              ^
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:40:2: error: expected ‘}’ at end of input
+   40 | }
+      |  ^
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:14:12: note: to match this ‘{’
+   14 | int main() {
+      |            ^
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_retina.dir/build.make:79: CMakeFiles/test_retina.dir/tests/test_retina.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:128: CMakeFiles/test_retina.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 62%] Linking CXX executable test_cochlea
+[ 62%] Built target test_cochlea
+[ 75%] Linking CXX executable smoke_minimal_loop
+[ 75%] Built target smoke_minimal_loop
+[ 87%] Linking CXX executable test_event_bus
+[ 87%] Built target test_event_bus
+gmake: *** [Makefile:101: all] Error 2

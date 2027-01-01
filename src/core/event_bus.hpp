@@ -44,7 +44,7 @@ class EventBus {
         for (const auto& [prefix, handler] : subs_) {
             if (kind.rfind(prefix, 0) == 0) handler(ev);  // prefix match
         }
-        return std::move(ev);
+        return ev;  // NRVO / copy elision; do NOT std::move here (-Wpessimizing-move)
     }
     Clock& clock() { return clock_; }
     const std::vector<Event>& history() const { return history_; }

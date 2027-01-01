@@ -1,0 +1,9 @@
+[ 16%] Building CXX object CMakeFiles/test_retina.dir/tests/test_retina.cpp.o
+[ 33%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[ 50%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+[ 66%] Linking CXX executable smoke_minimal_loop
+[ 66%] Built target smoke_minimal_loop
+[ 83%] Linking CXX executable test_event_bus
+[ 83%] Built target test_event_bus
+[100%] Linking CXX executable test_retina
+[100%] Built target test_retina

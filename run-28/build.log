@@ -1,0 +1,72 @@
+[  2%] Building CXX object CMakeFiles/test_cochlea.dir/tests/test_cochlea.cpp.o
+[  4%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[  6%] Building CXX object CMakeFiles/test_retina.dir/tests/test_retina.cpp.o
+[  8%] Building CXX object CMakeFiles/test_m1_loop.dir/tests/test_m1_loop.cpp.o
+[ 10%] Building CXX object CMakeFiles/test_binding.dir/tests/test_binding.cpp.o
+[ 12%] Building CXX object CMakeFiles/test_memory_store.dir/tests/test_memory_store.cpp.o
+[ 14%] Building CXX object CMakeFiles/test_working_memory.dir/tests/test_working_memory.cpp.o
+[ 16%] Building CXX object CMakeFiles/test_thalamus_gate.dir/tests/test_thalamus_gate.cpp.o
+[ 18%] Building CXX object CMakeFiles/test_cortex.dir/tests/test_cortex.cpp.o
+[ 20%] Building CXX object CMakeFiles/test_input_interfaces.dir/tests/test_input_interfaces.cpp.o
+[ 25%] Building CXX object CMakeFiles/test_effectors.dir/tests/test_effectors.cpp.o
+[ 27%] Building CXX object CMakeFiles/test_basal_ganglia.dir/tests/test_basal_ganglia.cpp.o
+[ 29%] Building CXX object CMakeFiles/test_plasticity.dir/tests/test_plasticity.cpp.o
+[ 22%] Building CXX object CMakeFiles/test_hippocampus.dir/tests/test_hippocampus.cpp.o
+[ 31%] Building CXX object CMakeFiles/test_fork.dir/tests/test_fork.cpp.o
+[ 33%] Building CXX object CMakeFiles/test_cerebellum.dir/tests/test_cerebellum.cpp.o
+[ 35%] Building CXX object CMakeFiles/test_probe_safety.dir/tests/test_probe_safety.cpp.o
+[ 37%] Building CXX object CMakeFiles/test_thalamus_veto.dir/tests/test_thalamus_veto.cpp.o
+[ 39%] Building CXX object CMakeFiles/abrain_agent.dir/sim/agent.cpp.o
+[ 41%] Building CXX object CMakeFiles/test_metacognition.dir/tests/test_metacognition.cpp.o
+[ 43%] Building CXX object CMakeFiles/test_m3_loop.dir/tests/test_m3_loop.cpp.o
+[ 47%] Building CXX object CMakeFiles/test_self_model.dir/tests/test_self_model.cpp.o
+[ 45%] Building CXX object CMakeFiles/test_continual_learning.dir/tests/test_continual_learning.cpp.o
+[ 50%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+[ 52%] Linking CXX executable smoke_minimal_loop
+[ 52%] Built target smoke_minimal_loop
+[ 54%] Linking CXX executable test_input_interfaces
+[ 56%] Linking CXX executable test_self_model
+[ 56%] Built target test_input_interfaces
+[ 56%] Built target test_self_model
+[ 58%] Linking CXX executable test_basal_ganglia
+[ 60%] Linking CXX executable test_working_memory
+[ 62%] Linking CXX executable test_plasticity
+[ 62%] Built target test_basal_ganglia
+[ 64%] Linking CXX executable test_fork
+[ 66%] Linking CXX executable test_event_bus
+[ 66%] Built target test_working_memory
+[ 66%] Built target test_plasticity
+[ 68%] Linking CXX executable test_metacognition
+[ 68%] Built target test_fork
+[ 70%] Linking CXX executable test_cortex
+[ 70%] Built target test_event_bus
+[ 72%] Linking CXX executable test_cerebellum
+[ 75%] Linking CXX executable test_memory_store
+[ 75%] Built target test_metacognition
+[ 77%] Linking CXX executable test_binding
+[ 79%] Linking CXX executable test_retina
+[ 81%] Linking CXX executable test_cochlea
+[ 81%] Built target test_cortex
+[ 83%] Linking CXX executable test_effectors
+[ 83%] Built target test_cerebellum
+[ 83%] Built target test_memory_store
+[ 83%] Built target test_binding
+[ 83%] Built target test_cochlea
+[ 83%] Built target test_retina
+[ 85%] Linking CXX executable test_thalamus_veto
+[ 85%] Built target test_effectors
+[ 87%] Linking CXX executable test_thalamus_gate
+[ 89%] Linking CXX executable test_hippocampus
+[ 89%] Built target test_thalamus_veto
+[ 89%] Built target test_thalamus_gate
+[ 89%] Built target test_hippocampus
+[ 91%] Linking CXX executable test_m3_loop
+[ 91%] Built target test_m3_loop
+[ 93%] Linking CXX executable test_continual_learning
+[ 93%] Built target test_continual_learning
+[ 95%] Linking CXX executable test_probe_safety
+[ 97%] Linking CXX executable test_m1_loop
+[ 97%] Built target test_probe_safety
+[ 97%] Built target test_m1_loop
+[100%] Linking CXX executable abrain_agent
+[100%] Built target abrain_agent

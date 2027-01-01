@@ -1,0 +1,32 @@
+[ 16%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[ 33%] Building CXX object CMakeFiles/test_retina.dir/tests/test_retina.cpp.o
+[ 50%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+In file included from /home/runner/work/abrain.cpp/abrain.cpp/tests/test_event_bus.cpp:6:
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp: In member function ‘abrain::Event abrain::EventBus::publish(const std::string&, const std::string&, std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, const std::string&)’:
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp:47:25: error: moving a local object in a return statement prevents copy elision [-Werror=pessimizing-move]
+   47 |         return std::move(ev);
+      |                ~~~~~~~~~^~~~
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp:47:25: note: remove ‘std::move’ call
+In file included from /home/runner/work/abrain.cpp/abrain.cpp/tests/smoke_minimal_loop.cpp:6:
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp: In member function ‘abrain::Event abrain::EventBus::publish(const std::string&, const std::string&, std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, const std::string&)’:
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp:47:25: error: moving a local object in a return statement prevents copy elision [-Werror=pessimizing-move]
+   47 |         return std::move(ev);
+      |                ~~~~~~~~~^~~~
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp:47:25: note: remove ‘std::move’ call
+In file included from /home/runner/work/abrain.cpp/abrain.cpp/tests/test_retina.cpp:4:
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp: In member function ‘abrain::Event abrain::EventBus::publish(const std::string&, const std::string&, std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, const std::string&)’:
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp:47:25: error: moving a local object in a return statement prevents copy elision [-Werror=pessimizing-move]
+   47 |         return std::move(ev);
+      |                ~~~~~~~~~^~~~
+/home/runner/work/abrain.cpp/abrain.cpp/src/core/event_bus.hpp:47:25: note: remove ‘std::move’ call
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_event_bus.dir/build.make:79: CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:93: CMakeFiles/test_event_bus.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/smoke_minimal_loop.dir/build.make:79: CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:157: CMakeFiles/smoke_minimal_loop.dir/all] Error 2
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_retina.dir/build.make:79: CMakeFiles/test_retina.dir/tests/test_retina.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:125: CMakeFiles/test_retina.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

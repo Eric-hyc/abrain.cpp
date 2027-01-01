@@ -33,8 +33,7 @@ int main() {
     }
     retina.gaze_at(0, 0);
     f[0] = 0.8;
-    if (retina.sample(f) != 1) { std::println(stderr, "FAIL: gaze-shifted fovea must fire
-"); return 1; }
+    if (retina.sample(f) != 1) { std::println(stderr, "FAIL: gaze-shifted fovea must fire"); return 1; }
     std::println("test_retina OK ({} events)", events.size());
     return 0;
 }

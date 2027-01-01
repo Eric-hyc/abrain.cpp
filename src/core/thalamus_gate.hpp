@@ -34,9 +34,9 @@ class ThalamusGate {
         if (saliency >= cfg_.saliency_threshold && forwarded_this_tick_ < cfg_.max_per_tick) {
             ++forwarded_this_tick_;
             ++forwarded_;
-            bus_.publish("thalamus", "gated.forward",
-                         {{"origin_kind", ev.kind}, {"saliency", std::to_string(saliency)}},
-                         ev.causal_id);
+            auto payload = ev.payload;  // forward full sensory payload (x/y, azimuth...)
+            payload["origin_kind"] = ev.kind;
+            bus_.publish("thalamus", "gated.forward", payload, ev.causal_id);
         } else {
             ++dropped_;
             bus_.publish("thalamus", "gated.drop",

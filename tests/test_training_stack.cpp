@@ -1,5 +1,6 @@
 #include <cmath>
 #include <print>
+#include <vector>
 
 #include "neurons/pretrain.hpp"
 #include "neurons/training_stack.hpp"
@@ -20,7 +21,7 @@ int main() {
         std::println(stderr, "FAIL: large jobs must queue, not run in CI"); return 1;
     }
     MaskedSpikeObjective masked;
-    const double loss = masked.train({1, 1, 1, 1, 1}, {1.0, 1.0, 1.0, 1.0, 1.0});
+    const double loss = masked.train(std::vector<double>(30, 1.0), std::vector<double>(30, 1.0));
     if (loss < 0.0 || std::abs(masked.predict() - 1.0) > 0.2) {
         std::println(stderr, "FAIL: masked prediction must converge toward target"); return 1;
     }

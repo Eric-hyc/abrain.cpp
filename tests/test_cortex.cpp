@@ -27,7 +27,8 @@ int main() {
     }
     Neuromodulator nm;
     const double low = nm.effective_threshold(0.4);
-    nm.on_surprise(1.0);
+    nm.on_novelty(0.9);
+    nm.on_reward_prediction_error(1.0);
     if (nm.learning_rate(0.3) <= 0.3) {
         std::println(stderr, "FAIL: novelty must raise learning rate"); return 1;
     }

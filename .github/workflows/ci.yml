@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure (C++20, -Wall -Wextra -Werror)
+      - name: Configure (C++23, -Wall -Wextra -Werror)
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release 2>&1 | tee configure.log
       - name: Build
         shell: bash
@@ -56,3 +56,15 @@ jobs:
           git add -A
           git commit -m "ci logs run-${{ github.run_number }} (${{ github.sha }})" || exit 0
           git push origin logs
+
+  notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate notebook JSON + CPU tiny training (no GPU)
+        run: |
+          python3 -m json.tool templates/radeon_cloud/abrain_training.ipynb > /dev/null
+          bash templates/radeon_cloud/scripts/run_training.sh

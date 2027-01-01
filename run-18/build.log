@@ -1,0 +1,45 @@
+[  3%] Building CXX object CMakeFiles/test_cochlea.dir/tests/test_cochlea.cpp.o
+[  7%] Building CXX object CMakeFiles/test_working_memory.dir/tests/test_working_memory.cpp.o
+[ 11%] Building CXX object CMakeFiles/test_memory_store.dir/tests/test_memory_store.cpp.o
+[ 15%] Building CXX object CMakeFiles/test_m1_loop.dir/tests/test_m1_loop.cpp.o
+[ 23%] Building CXX object CMakeFiles/test_retina.dir/tests/test_retina.cpp.o
+[ 23%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[ 26%] Building CXX object CMakeFiles/test_binding.dir/tests/test_binding.cpp.o
+[ 30%] Building CXX object CMakeFiles/test_thalamus_gate.dir/tests/test_thalamus_gate.cpp.o
+[ 34%] Building CXX object CMakeFiles/test_cortex.dir/tests/test_cortex.cpp.o
+[ 42%] Building CXX object CMakeFiles/test_hippocampus.dir/tests/test_hippocampus.cpp.o
+[ 46%] Building CXX object CMakeFiles/test_fork.dir/tests/test_fork.cpp.o
+[ 50%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+[ 50%] Building CXX object CMakeFiles/test_input_interfaces.dir/tests/test_input_interfaces.cpp.o
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_cortex.cpp: In function ‘int main()’:
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_cortex.cpp:30:8: error: ‘class abrain::Neuromodulator’ has no member named ‘on_surprise’
+   30 |     nm.on_surprise(1.0);
+      |        ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/test_cortex.dir/build.make:79: CMakeFiles/test_cortex.dir/tests/test_cortex.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:411: CMakeFiles/test_cortex.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 53%] Linking CXX executable test_event_bus
+[ 53%] Built target test_event_bus
+[ 57%] Linking CXX executable test_cochlea
+[ 61%] Linking CXX executable smoke_minimal_loop
+[ 61%] Built target test_cochlea
+[ 61%] Built target smoke_minimal_loop
+[ 65%] Linking CXX executable test_retina
+[ 69%] Linking CXX executable test_binding
+[ 73%] Linking CXX executable test_input_interfaces
+[ 73%] Built target test_retina
+[ 73%] Built target test_binding
+[ 76%] Linking CXX executable test_hippocampus
+[ 80%] Linking CXX executable test_fork
+[ 80%] Built target test_hippocampus
+[ 84%] Linking CXX executable test_working_memory
+[ 84%] Built target test_input_interfaces
+[ 84%] Built target test_fork
+[ 88%] Linking CXX executable test_memory_store
+[ 88%] Built target test_working_memory
+[ 88%] Built target test_memory_store
+[ 92%] Linking CXX executable test_thalamus_gate
+[ 92%] Built target test_thalamus_gate
+[ 96%] Linking CXX executable test_m1_loop
+[ 96%] Built target test_m1_loop
+gmake: *** [Makefile:101: all] Error 2

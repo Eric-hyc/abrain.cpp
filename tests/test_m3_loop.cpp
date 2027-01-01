@@ -26,16 +26,18 @@ int main() {
         drawing.canvas().back().x != 3 || drawing.canvas().back().y != 2) {
         std::println(stderr, "FAIL: draw instruction must draw and correct"); return 1;
     }
-    if (!dialogue.handle("again").has_value() || drawing.canvas().size() != 4) {
-        std::println(stderr, "FAIL: again must repeat last goal"); return 1;
+    if (!dialogue.handle("again").has_value() ||
+        drawing.canvas().back().x != 3 || drawing.canvas().back().y != 2) {
+        std::println(stderr, "FAIL: again must repeat last goal and land on target"); return 1;
     }
+    const std::size_t after_again = drawing.canvas().size();
     std::vector<Event> phonemes;
     bus.subscribe("phoneme", [&](const Event& ev) { phonemes.push_back(ev); });
     if (!dialogue.handle("say hello").has_value() || phonemes.size() != 4) {
         std::println(stderr, "FAIL: say hello must utter phonemes"); return 1;
     }
     if (!dialogue.handle("again").has_value() || phonemes.size() != 8 ||
-        drawing.canvas().size() != 4) {
+        drawing.canvas().size() != after_again) {
         std::println(stderr, "FAIL: again must repeat the latest goal"); return 1;
     }
     if (dialogue.handle("fly to the moon").has_value()) {

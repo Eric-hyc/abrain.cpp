@@ -2,7 +2,8 @@
 // Self model v0 (M5.2). C++23, standard library only.
 // A testable self-model, NOT phenomenal consciousness: a state vector
 // plus efference-copy attribution. Sensory feedback matching the
-// predicted consequence of my own action is "self-caused".
+// predicted consequence of my own action is "self-caused"; mismatches
+// trigger recheck behaviour (not just a report string).
 #include <cmath>
 #include <optional>
 #include <string>
@@ -44,6 +45,13 @@ class SelfModel {
                      pending_->causal_id);
         pending_.reset();
         return self_caused;
+    }
+    // Recovery behaviour: external feedback -> re-check the world.
+    bool needs_recheck() const { return !last_action_.empty() && !last_was_self_; }
+    void recheck() {
+        state_.current_goal = "recheck";
+        state_.attention_focus = "visual";
+        bus_.publish("self", "self.recheck", {}, "self");
     }
     [[nodiscard]] bool last_was_self() const { return last_was_self_; }
     [[nodiscard]] std::string report_what_did() const {

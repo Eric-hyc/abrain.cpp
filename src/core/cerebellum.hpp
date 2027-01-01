@@ -2,7 +2,8 @@
 // Cerebellar forward model (research notes). C++23, standard library only.
 // Given an efference copy (action) and current state, predict the sensory
 // consequence; compare with actual feedback and correct locally.
-// Linear model: predicted = bias + w * action + v * state.
+// Linear model: predicted = bias + w * action + v * state. Only the
+// weights are learned (a bias term would double-count the same error).
 #include <string>
 
 #include "core/event_bus.hpp"
@@ -26,7 +27,6 @@ class ForwardModel {
         const double error = actual - predicted;
         w_action_ += cfg_.learn_rate * error * action;
         w_state_ += cfg_.learn_rate * error * state;
-        bias_ += cfg_.learn_rate * error;
         if (std::abs(error) > cfg_.error_threshold) {
             bus_.publish("cerebellum", "forward.error",
                          {{"predicted", std::to_string(predicted)},

@@ -33,11 +33,11 @@ int main() {
     GoalMonitor monitor;
     monitor.set_goal("draw_cat", 4);
     monitor.report_step(true);
-    monitor.report_step(false);
-    if (monitor.advise() != GoalAdvice::AdjustStrategy) {
-        std::println(stderr, "FAIL: 50%% failure must advise adjust"); return 1;
-    }
     monitor.report_step(true);
+    monitor.report_step(false);  // 1/3 failures: adjust, not help yet
+    if (monitor.advise() != GoalAdvice::AdjustStrategy) {
+        std::println(stderr, "FAIL: 1/3 failure must advise adjust"); return 1;
+    }
     monitor.report_step(true);
     monitor.report_step(true);
     if (monitor.advise() != GoalAdvice::NextGoal) {

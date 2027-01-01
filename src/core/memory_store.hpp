@@ -53,6 +53,7 @@ class MemoryStore {
         }
         return out;
     }
+    void clear() { entries_.clear(); }
     [[nodiscard]] std::size_t size(MemoryKind kind) const {
         auto kit = entries_.find(kind);
         return kit == entries_.end() ? 0 : kit->second.size();

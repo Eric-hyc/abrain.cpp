@@ -6,23 +6,53 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Configure (C++20, -Wall -Wextra -Werror)
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release 2>&1 | tee configure.log
       - name: Build
-        run: cmake --build build --parallel
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build build --parallel 2>&1 | tee build.log
       - name: Unit tests + smoke
-        run: ctest --test-dir build --output-on-failure
-      - name: Upload build artifact
+        shell: bash
+        run: |
+          set -o pipefail
+          ctest --test-dir build --output-on-failure 2>&1 | tee test.log
+      - name: Upload logs artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: abrain-cpp-build
+          name: ci-logs
           path: |
-            build/test_event_bus
-            build/smoke_minimal_loop
-            docs/STATE.md
-            docs/LOG.md
+            configure.log
+            build.log
+            test.log
+      - name: Publish failure logs to logs branch
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git config --global user.name "github-actions"
+          git config --global user.email "actions@github.com"
+          rm -rf /tmp/logs
+          if git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" logs >/dev/null 2>&1; then
+            git clone --depth 1 --branch logs --single-branch "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/logs
+          else
+            mkdir -p /tmp/logs && cd /tmp/logs && git init -b logs && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          fi
+          cd /tmp/logs
+          mkdir -p "run-${{ github.run_number }}"
+          cp "$GITHUB_WORKSPACE"/*.log "run-${{ github.run_number }}/" 2>/dev/null || true
+          echo "run_id=${{ github.run_id }} sha=${{ github.sha }} conclusion=failure" > "run-${{ github.run_number }}/info.txt"
+          git add -A
+          git commit -m "ci logs run-${{ github.run_number }} (${{ github.sha }})" || exit 0
+          git push origin logs

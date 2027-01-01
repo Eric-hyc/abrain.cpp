@@ -9,8 +9,10 @@ add_compile_options(-Wall -Wextra -Werror)
 include_directories(${CMAKE_SOURCE_DIR}/src)
 
 add_executable(test_event_bus tests/test_event_bus.cpp)
+add_executable(test_retina tests/test_retina.cpp)
 add_executable(smoke_minimal_loop tests/smoke_minimal_loop.cpp)
 
 enable_testing()
 add_test(NAME test_event_bus COMMAND test_event_bus)
+add_test(NAME test_retina COMMAND test_retina)
 add_test(NAME smoke_minimal_loop COMMAND smoke_minimal_loop)

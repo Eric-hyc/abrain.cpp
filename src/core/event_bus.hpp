@@ -44,7 +44,7 @@ class EventBus {
         for (const auto& [prefix, handler] : subs_) {
             if (kind.rfind(prefix, 0) == 0) handler(ev);  // prefix match
         }
-        return ev;
+        return std::move(ev);
     }
     Clock& clock() { return clock_; }
     const std::vector<Event>& history() const { return history_; }

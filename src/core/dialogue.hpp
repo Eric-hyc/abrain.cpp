@@ -26,7 +26,7 @@ class Dialogue {
             return execute(*last_);
         }
         if (text.rfind("draw cat at ", 0) == 0) {
-            const std::string rest = text.substr(13);
+            const std::string rest = text.substr(12);  // "draw cat at " is 12 chars
             const auto space = rest.find(' ');
             if (space == std::string::npos) return std::nullopt;
             try {

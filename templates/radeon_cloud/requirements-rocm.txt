@@ -1,0 +1,4 @@
+# Radeon Cloud (ROCm) dependencies for the M8 training template.
+# CPU tiny training needs only the standard library; torch is optional.
+torch --index-url https://download.pytorch.org/whl/rocm6.2
+numpy

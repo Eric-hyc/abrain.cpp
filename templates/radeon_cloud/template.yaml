@@ -1,0 +1,15 @@
+name: abrain.cpp-training
+version: 0.1
+category: notebook
+runtime: radeon-cloud
+entry: abrain_training.ipynb
+gpu_hours_estimate: 1
+training_cpu_minutes: 10
+training_gpu_minutes: 30
+dependencies: requirements-rocm.txt
+outputs: reports/training_report.json
+noncommercial: true
+non_goals:
+  - 不是发布版智能体
+  - 不运行时调用大模型
+  - 不含触觉/味觉/嗅觉

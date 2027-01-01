@@ -1,0 +1,17 @@
+{
+  "template": "abrain.cpp-training",
+  "version": "0.1",
+  "mode": "cpu",
+  "platform": "Linux example",
+  "python": "3.11",
+  "neuron_type": "dendritic",
+  "seq_len": 32768,
+  "roundtable_n": 2,
+  "spikes": 0,
+  "synapse_evals": 0,
+  "elapsed_s": 0.0,
+  "gpu_hours": 0.0,
+  "noncommercial": true,
+  "runtime_llm_calls": 0,
+  "touch": false
+}

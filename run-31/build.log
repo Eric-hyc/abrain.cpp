@@ -1,0 +1,75 @@
+[  2%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[  4%] Building CXX object CMakeFiles/test_working_memory.dir/tests/test_working_memory.cpp.o
+[  6%] Building CXX object CMakeFiles/test_cochlea.dir/tests/test_cochlea.cpp.o
+[  8%] Building CXX object CMakeFiles/test_retina.dir/tests/test_retina.cpp.o
+[ 10%] Building CXX object CMakeFiles/test_memory_store.dir/tests/test_memory_store.cpp.o
+[ 12%] Building CXX object CMakeFiles/test_m1_loop.dir/tests/test_m1_loop.cpp.o
+[ 14%] Building CXX object CMakeFiles/test_thalamus_gate.dir/tests/test_thalamus_gate.cpp.o
+[ 16%] Building CXX object CMakeFiles/test_binding.dir/tests/test_binding.cpp.o
+[ 18%] Building CXX object CMakeFiles/test_hippocampus.dir/tests/test_hippocampus.cpp.o
+[ 20%] Building CXX object CMakeFiles/test_input_interfaces.dir/tests/test_input_interfaces.cpp.o
+[ 26%] Building CXX object CMakeFiles/test_fork.dir/tests/test_fork.cpp.o
+[ 26%] Building CXX object CMakeFiles/test_plasticity.dir/tests/test_plasticity.cpp.o
+[ 28%] Building CXX object CMakeFiles/test_cerebellum.dir/tests/test_cerebellum.cpp.o
+[ 30%] Building CXX object CMakeFiles/test_m3_loop.dir/tests/test_m3_loop.cpp.o
+[ 32%] Building CXX object CMakeFiles/test_probe_safety.dir/tests/test_probe_safety.cpp.o
+[ 34%] Building CXX object CMakeFiles/test_thalamus_veto.dir/tests/test_thalamus_veto.cpp.o
+[ 36%] Building CXX object CMakeFiles/test_self_model.dir/tests/test_self_model.cpp.o
+[ 22%] Building CXX object CMakeFiles/test_effectors.dir/tests/test_effectors.cpp.o
+[ 38%] Building CXX object CMakeFiles/test_cortex.dir/tests/test_cortex.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_basal_ganglia.dir/tests/test_basal_ganglia.cpp.o
+[ 42%] Building CXX object CMakeFiles/test_continual_learning.dir/tests/test_continual_learning.cpp.o
+[ 46%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+[ 48%] Building CXX object CMakeFiles/test_m6.dir/tests/test_m6.cpp.o
+[ 50%] Building CXX object CMakeFiles/test_metacognition.dir/tests/test_metacognition.cpp.o
+[ 44%] Building CXX object CMakeFiles/abrain_agent.dir/sim/agent.cpp.o
+[ 52%] Linking CXX executable test_basal_ganglia
+[ 52%] Built target test_basal_ganglia
+[ 54%] Linking CXX executable test_m6
+[ 56%] Linking CXX executable test_working_memory
+[ 56%] Built target test_m6
+[ 58%] Linking CXX executable test_plasticity
+[ 58%] Built target test_working_memory
+[ 60%] Linking CXX executable test_retina
+[ 62%] Linking CXX executable smoke_minimal_loop
+[ 64%] Linking CXX executable test_event_bus
+[ 64%] Built target test_plasticity
+[ 66%] Linking CXX executable test_fork
+[ 68%] Linking CXX executable test_thalamus_veto
+[ 68%] Built target test_retina
+[ 70%] Linking CXX executable test_cerebellum
+[ 70%] Built target test_event_bus
+[ 70%] Built target test_fork
+[ 70%] Built target smoke_minimal_loop
+[ 72%] Linking CXX executable test_cortex
+[ 72%] Built target test_thalamus_veto
+[ 72%] Built target test_cortex
+[ 74%] Linking CXX executable test_metacognition
+[ 76%] Linking CXX executable test_input_interfaces
+[ 76%] Built target test_cerebellum
+[ 78%] Linking CXX executable test_hippocampus
+[ 78%] Built target test_input_interfaces
+[ 80%] Linking CXX executable test_cochlea
+[ 80%] Built target test_metacognition
+[ 82%] Linking CXX executable test_m3_loop
+[ 82%] Built target test_hippocampus
+[ 84%] Linking CXX executable test_self_model
+[ 84%] Built target test_m3_loop
+[ 84%] Built target test_cochlea
+[ 86%] Linking CXX executable test_thalamus_gate
+[ 86%] Built target test_self_model
+[ 86%] Built target test_thalamus_gate
+[ 88%] Linking CXX executable test_memory_store
+[ 88%] Built target test_memory_store
+[ 90%] Linking CXX executable test_effectors
+[ 90%] Built target test_effectors
+[ 92%] Linking CXX executable test_binding
+[ 92%] Built target test_binding
+[ 94%] Linking CXX executable test_probe_safety
+[ 94%] Built target test_probe_safety
+[ 96%] Linking CXX executable test_continual_learning
+[ 96%] Built target test_continual_learning
+[ 98%] Linking CXX executable test_m1_loop
+[ 98%] Built target test_m1_loop
+[100%] Linking CXX executable abrain_agent
+[100%] Built target abrain_agent

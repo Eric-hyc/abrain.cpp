@@ -1,0 +1,61 @@
+Test project /home/runner/work/abrain.cpp/abrain.cpp/build
+      Start  1: test_event_bus
+ 1/25 Test  #1: test_event_bus ...................   Passed    0.00 sec
+      Start  2: test_retina
+ 2/25 Test  #2: test_retina ......................   Passed    0.00 sec
+      Start  3: test_cochlea
+ 3/25 Test  #3: test_cochlea .....................   Passed    0.00 sec
+      Start  4: test_thalamus_gate
+ 4/25 Test  #4: test_thalamus_gate ...............   Passed    0.00 sec
+      Start  5: test_working_memory
+ 5/25 Test  #5: test_working_memory ..............   Passed    0.00 sec
+      Start  6: test_m1_loop
+ 6/25 Test  #6: test_m1_loop .....................   Passed    0.00 sec
+      Start  7: test_memory_store
+ 7/25 Test  #7: test_memory_store ................   Passed    0.00 sec
+      Start  8: test_binding
+ 8/25 Test  #8: test_binding .....................   Passed    0.00 sec
+      Start  9: test_input_interfaces
+ 9/25 Test  #9: test_input_interfaces ............   Passed    0.00 sec
+      Start 10: test_cortex
+10/25 Test #10: test_cortex ......................   Passed    0.00 sec
+      Start 11: test_hippocampus
+11/25 Test #11: test_hippocampus .................   Passed    0.00 sec
+      Start 12: test_fork
+12/25 Test #12: test_fork ........................   Passed    0.00 sec
+      Start 13: test_plasticity
+13/25 Test #13: test_plasticity ..................   Passed    0.00 sec
+      Start 14: test_cerebellum
+14/25 Test #14: test_cerebellum ..................   Passed    0.00 sec
+      Start 15: test_thalamus_veto
+15/25 Test #15: test_thalamus_veto ...............   Passed    0.00 sec
+      Start 16: test_basal_ganglia
+16/25 Test #16: test_basal_ganglia ...............   Passed    0.00 sec
+      Start 17: test_effectors
+17/25 Test #17: test_effectors ...................   Passed    0.00 sec
+      Start 18: test_m3_loop
+18/25 Test #18: test_m3_loop .....................   Passed    0.00 sec
+      Start 19: test_continual_learning
+19/25 Test #19: test_continual_learning ..........   Passed    0.00 sec
+      Start 20: test_probe_safety
+20/25 Test #20: test_probe_safety ................   Passed    0.00 sec
+      Start 21: test_self_model
+21/25 Test #21: test_self_model ..................   Passed    0.00 sec
+      Start 22: test_metacognition
+22/25 Test #22: test_metacognition ...............   Passed    0.00 sec
+      Start 23: test_m6
+23/25 Test #23: test_m6 ..........................***Failed    0.00 sec
+FAIL: 50%% failure must advise adjust
+
+      Start 24: abrain_agent
+24/25 Test #24: abrain_agent .....................   Passed    0.00 sec
+      Start 25: smoke_minimal_loop
+25/25 Test #25: smoke_minimal_loop ...............   Passed    0.00 sec
+
+96% tests passed, 1 tests failed out of 25
+
+Total Test time (real) =   0.11 sec
+
+The following tests FAILED:
+	 23 - test_m6 (Failed)
+Errors while running CTest

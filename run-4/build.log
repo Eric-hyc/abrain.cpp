@@ -1,0 +1,13 @@
+[ 25%] Building CXX object CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o
+[ 50%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/tests/smoke_minimal_loop.cpp.o
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_event_bus.cpp: In function ‘int main()’:
+/home/runner/work/abrain.cpp/abrain.cpp/tests/test_event_bus.cpp:24:10: error: variable ‘threw’ set but not used [-Werror=unused-but-set-variable]
+   24 |     bool threw = false;
+      |          ^~~~~
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_event_bus.dir/build.make:79: CMakeFiles/test_event_bus.dir/tests/test_event_bus.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:90: CMakeFiles/test_event_bus.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 75%] Linking CXX executable smoke_minimal_loop
+[ 75%] Built target smoke_minimal_loop
+gmake: *** [Makefile:101: all] Error 2

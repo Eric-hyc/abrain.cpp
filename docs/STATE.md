@@ -1,61 +1,54 @@
 # abrain.cpp — 状态
 
 > 唯一事实来源之一（另一份：docs/LOG.md）。每次会话开始先读本文件 + LOG，再选最小任务。
-> 更新：2026-12-31（M0 脚手架已推送至 Eric-hyc/abrain.cpp）
+> 更新：2026-12-31（CI #5 绿，M0 门禁通过）
 
 ## 当前目标
-M0 边界与脚手架：定义事件/脉冲接口、时间戳、调质广播、记忆读写协议；搭虚拟环境占位；建立 CI 与进度文件。
+M0 边界与脚手架：定义事件/脉冲接口、时间戳、调质广播、记忆读写协议；搭虚拟环境占位；建立 CI 与进度文件。**M0 已通过 CI 门禁。**
+
+## 最终形态（D15）
+**最终版是一个大脑**，不是绘画工具。绘画只是众多功能之一（一个执行器/出口）。目标是完整的类脑视听智能体：虚拟眼/耳、丘脑门控、工作记忆、海马记忆、预测世界模型、虚拟调质、交流与绘画共享动作规划、持续学习。
 
 ## 里程碑
-- [ ] M0 边界与脚手架（进行中）
-- [ ] M1 最小视听闭环
+- [x] M0 边界与脚手架（CI #5 success，76bdfe1f）
+- [ ] M1 最小视听闭环（下一个：虚拟视网膜单模块 + 单测）
 - [ ] M2 多模态绑定与记忆
 - [ ] M3 交流与绘画共享动作规划
 - [ ] M4 虚拟调质与持续学习
 - [ ] M5 可选扩展
 
 ## 任务清单
-### M0
-- [x] docs/STATE.md、docs/LOG.md 骨架
-- [x] docs/event_protocol.md：事件/脉冲/时间戳/调质/记忆协议（最小版）
-- [x] .github/workflows/ci.yml：构建 + 单测 + smoke + artifact
+### M0（已完成）
+- [x] docs/STATE.md、docs/LOG.md；docs/event_protocol.md（v0.1）
+- [x] .github/workflows/ci.yml：cmake 构建 + ctest + logs 分支兜底 + artifact
 - [x] 最小事件总线 + 单测 + smoke（C++20 仅标准库，命名空间 abrain）
-- [x] 推送到 GitHub：`Eric-hyc/abrain.cpp` main，首提交 `2d3d82f`。原仓 `Eric-hyc/NeuroCanvas` 已建未推，废弃待手动删除（MCP 无删仓接口）。
-- [ ] CI 绿：匿名 curl 查 Actions 对私有仓返回 404，MCP 也无 Actions 接口；需用户公开仓库或提供 Token，或在 Actions 页核验。
-- [x] 虚拟环境占位模块（sim/env/room.hpp 接口占位；画布/对话对象留 M1）
+- [x] 公开仓 `Eric-hyc/abrain.cpp`；CI #5 success
+- [x] 虚拟环境占位模块 sim/env/room.hpp
 
-### 下一步
-1. 确认 CI 绿（公开仓 / Token / Actions 页）→ M0 收尾。
-2. M1 第一个小 PR：虚拟视网膜（中心周边 + 变化才发事件）单模块 + 单测。
+### 下一步（M1 入口）
+1. 虚拟视网膜（中心周边 + 变化才发事件）单模块 + 单测（小 PR）。
+2. 之后依次：虚拟耳蜗、丘脑门控、工作记忆、简单动作与环境反馈闭环。
 
 ## 已完成
-- 2026-12-31：骨架、事件协议、最小事件总线与测试、CI、Python→C++ 迁移、改名 abrain.cpp 并推送；沙箱装好 curl+python3 并实测 API。
+- 2026-12-31：骨架、事件协议、C++20 事件总线、CI（logs 分支兜底）、公开仓、CI #5 绿。
 
 ## 进行中
-- M0 脚手架（待 CI 验证）。
+- 无（M0 收尾）。
 
 ## 阻塞
-- CI 状态：私有仓匿名 API 404，MCP 无 Actions 接口。需公开仓或 Token。
-- 本地 proot 无 git/g++/cmake：本地只编辑/轻量静态检查，CI 为唯一门禁。
-- 原仓 NeuroCanvas 删除：MCP 无删仓接口，待用户手动删除。
+- 无。`NeuroCanvas` 旧仓是否删除不影响主线（abrain.cpp 已公开可用）。
 
 ## 关键决策
-- D1（已被 D5 取代）：曾选 Python 3.11+；后改 C++。
-- D2：时间戳用整数 tick（仿真时钟），不直接用墙钟；事件信封必带 `tick`、`source`、`kind`、`payload`、`causal_id`。
-- D3：无 GitHub 权限时先本地交付 + 提交说明，不假装已推送。
-- D4（已被 D7/D8/D9 取代）：曾删除固定 sleep 节流。
-- D5：运行时语言 C++20、仅标准库；CMake + CTest，CI 用 g++/cmake。
-- D7（已被 D8 调整）：每累计 3 次 `sleep 20`。
-- D8（已被 D9 调整）：每累计 2 次 `sleep 20`。项目改名 `abrain.cpp`。
-- D9（硬规定）：**每累计 2 次工具调用执行一次 `sleep 30`**（sleep 不计入计数，shell 超时须 ≥60s），不得省略。
-- D10：沙箱查 CI/仓库用 `curl -4` 调 `api.github.com` + `python3` 解析 JSON（无 jq）；raw.githubusercontent.com/Google 域名不通；步骤日志需管理员权限，靠 `logs` 分支兜底。装包先换清华源（arm64 main 缺失时回退官方 ports.ubuntu.com，HTTP 优先）。匿名 API 限额 60/h；私有仓匿名查 Actions 返回 404。
+- D1（已被 D5 取代）：曾选 Python；后改 C++20。
+- D2：整数 tick 仿真时钟；事件信封必带 tick/source/kind/payload/causal_id。
+- D5：C++20、仅标准库；CMake + CTest。
+- D9（硬规定）：每累计 2 次工具调用 `sleep 30`（shell 超时 ≥60s）。
+- D10：查 CI/仓库用 `curl -4 api.github.com` + python3 解析；日志接口需管理员权限，靠 `logs` 分支兜底；装包先清华源。
+- D13/D15：绘画只是众多功能之一；**最终版是一个大脑**。
+- D14：CI #1–#4 失败（Release assert 被优化致 unused-but-set），修复后 #5 success。
 
 ## 验收标准（M0）
-- CI 绿（构建 / 单测 / smoke / artifact）；运行时零大模型调用。
-
-## 待用户提供信息
-1. CI 结果：公开 `abrain.cpp`、提供 Token（走 Secrets，不写进仓库），或贴 Actions 日志。
-2. 确认手动删除 `Eric-hyc/NeuroCanvas`。
+- CI 绿（构建 / 单测 / smoke / artifact）；运行时零大模型调用。已达成。
 
 ## 交接摘要（给下一会话）
-先读本文件与 docs/LOG.md；确认 CI 绿后进 M1（虚拟视网膜单模块 + 单测），CI 绿前不进 M1 业务代码。
+先读本文件与 docs/LOG.md；M0 已绿，下一步做 M1 第一个小 PR：虚拟视网膜单模块 + 单测。

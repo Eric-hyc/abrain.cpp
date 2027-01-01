@@ -1,12 +1,14 @@
 #pragma once
-// Drawing effector (M3). C++23, stdlib only.
-// Executes a stroke sequence onto a virtual canvas and self-monitors:
-// after drawing, it looks at its own canvas and corrects strokes whose
-// rendered position differs from the target by more than the tolerance.
+// Drawing effector (M3, re-audited). C++23, stdlib only.
+// The hand has a systematic +1 x error. Instead of hard-coding a
+// compensation, the effector owns a cerebellar forward model: it
+// predicts the offset, compensates by the prediction, observes the
+// actual offset, and learns. Self-monitoring redraws only on a miss.
 #include <cmath>
 #include <string>
 #include <vector>
 
+#include "core/cerebellum.hpp"
 #include "core/event_bus.hpp"
 
 namespace abrain::effectors {
@@ -25,9 +27,13 @@ struct StrokeTarget {
 
 class Drawing {
    public:
-    explicit Drawing(abrain::EventBus& bus) : bus_(bus) {}
+    explicit Drawing(abrain::EventBus& bus)
+        : bus_(bus), model_(bus, {.learn_rate = 0.9, .error_threshold = 0.1}) {}
     Stroke draw(const Stroke& stroke) {
-        Stroke rendered{stroke.x + 1, stroke.y, stroke.intensity};  // fixed hand error +1 x
+        const double predicted_offset = model_.predict(1.0, 0.0);
+        const int cmd_x = stroke.x - static_cast<int>(std::lround(predicted_offset));
+        Stroke rendered{cmd_x + 1, stroke.y, stroke.intensity};  // hand error
+        model_.observe(1.0, 0.0, static_cast<double>(rendered.x - cmd_x), "draw");
         canvas_.push_back(rendered);
         bus_.publish("drawing", "stroke.done",
                      {{"x", std::to_string(rendered.x)}, {"y", std::to_string(rendered.y)}},
@@ -41,13 +47,14 @@ class Drawing {
             std::abs(last.y - target.y) <= tolerance) {
             return false;
         }
-        draw({target.x - 1, target.y, target.intensity});
+        draw({target.x, target.y, target.intensity});
         bus_.publish("drawing", "stroke.corrected", {}, "draw");
         return true;
     }
     [[nodiscard]] const std::vector<Stroke>& canvas() const { return canvas_; }
    private:
     abrain::EventBus& bus_;
+    abrain::ForwardModel model_;
     std::vector<Stroke> canvas_;
 };
 

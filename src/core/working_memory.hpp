@@ -13,7 +13,7 @@
 
 namespace abrain {
 
-struct MemoryEntry {
+struct WorkingEntry {
     std::string key;
     std::map<std::string, std::string> payload;
     std::int64_t tick = 0;
@@ -36,7 +36,7 @@ class WorkingMemory {
         if (entries_.size() >= capacity_) entries_.pop_front();
         entries_.push_back({key, std::move(payload), tick});
     }
-    [[nodiscard]] std::optional<MemoryEntry> recall(const std::string& key) const {
+    [[nodiscard]] std::optional<WorkingEntry> recall(const std::string& key) const {
         for (const auto& e : entries_) if (e.key == key) return e;
         return std::nullopt;
     }
@@ -45,7 +45,7 @@ class WorkingMemory {
     void clear() { entries_.clear(); }
    private:
     std::size_t capacity_;
-    std::deque<MemoryEntry> entries_;
+    std::deque<WorkingEntry> entries_;
 };
 
 }  // namespace abrain

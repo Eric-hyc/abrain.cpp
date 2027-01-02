@@ -1,0 +1,93 @@
+[  1%] Building CXX object CMakeFiles/test_thalamus_gate.dir/test/test_thalamus_gate.cpp.o
+[  3%] Building CXX object CMakeFiles/test_event_bus.dir/test/test_event_bus.cpp.o
+[  4%] Building CXX object CMakeFiles/test_retina.dir/test/test_retina.cpp.o
+[  6%] Building CXX object CMakeFiles/test_memory_store.dir/test/test_memory_store.cpp.o
+[  8%] Building CXX object CMakeFiles/test_cochlea.dir/test/test_cochlea.cpp.o
+[  9%] Building CXX object CMakeFiles/test_m1_loop.dir/test/test_m1_loop.cpp.o
+[ 11%] Building CXX object CMakeFiles/test_working_memory.dir/test/test_working_memory.cpp.o
+[ 12%] Building CXX object CMakeFiles/test_binding.dir/test/test_binding.cpp.o
+[ 14%] Building CXX object CMakeFiles/test_hippocampus.dir/test/test_hippocampus.cpp.o
+[ 16%] Building CXX object CMakeFiles/test_cortex.dir/test/test_cortex.cpp.o
+[ 17%] Building CXX object CMakeFiles/test_input_interfaces.dir/test/test_input_interfaces.cpp.o
+[ 19%] Building CXX object CMakeFiles/test_fork.dir/test/test_fork.cpp.o
+[ 20%] Building CXX object CMakeFiles/test_continual_learning.dir/test/test_continual_learning.cpp.o
+[ 22%] Building CXX object CMakeFiles/test_self_model.dir/test/test_self_model.cpp.o
+[ 24%] Building CXX object CMakeFiles/test_basal_ganglia.dir/test/test_basal_ganglia.cpp.o
+[ 27%] Building CXX object CMakeFiles/test_cerebellum.dir/test/test_cerebellum.cpp.o
+[ 29%] Building CXX object CMakeFiles/test_probe_safety.dir/test/test_probe_safety.cpp.o
+[ 30%] Building CXX object CMakeFiles/test_effectors.dir/test/test_effectors.cpp.o
+[ 32%] Building CXX object CMakeFiles/test_plasticity.dir/test/test_plasticity.cpp.o
+[ 33%] Building CXX object CMakeFiles/test_m7.dir/test/test_m7.cpp.o
+[ 33%] Building CXX object CMakeFiles/test_thalamus_veto.dir/test/test_thalamus_veto.cpp.o
+[ 35%] Building CXX object CMakeFiles/test_m6.dir/test/test_m6.cpp.o
+[ 37%] Building CXX object CMakeFiles/test_neurons.dir/test/test_neurons.cpp.o
+[ 38%] Building CXX object CMakeFiles/test_metacognition.dir/test/test_metacognition.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_training_stack.dir/test/test_training_stack.cpp.o
+[ 41%] Building CXX object CMakeFiles/smoke_minimal_loop.dir/test/smoke_minimal_loop.cpp.o
+[ 43%] Building CXX object CMakeFiles/abrain_agent.dir/framework/agent.cpp.o
+[ 45%] Building CXX object CMakeFiles/test_m3_loop.dir/test/test_m3_loop.cpp.o
+[ 46%] Building CXX object CMakeFiles/test_m9.dir/test/test_m9.cpp.o
+[ 48%] Building CXX object CMakeFiles/test_comprehensive.dir/test/test_comprehensive.cpp.o
+[ 50%] Building CXX object CMakeFiles/test_backbone.dir/test/test_backbone.cpp.o
+[ 51%] Linking CXX executable test_cerebellum
+[ 51%] Built target test_cerebellum
+[ 53%] Linking CXX executable smoke_minimal_loop
+[ 54%] Linking CXX executable test_metacognition
+[ 56%] Linking CXX executable test_input_interfaces
+[ 56%] Built target smoke_minimal_loop
+[ 58%] Linking CXX executable test_event_bus
+[ 59%] Linking CXX executable test_neurons
+[ 61%] Linking CXX executable test_self_model
+[ 61%] Built target test_metacognition
+[ 61%] Built target test_input_interfaces
+[ 61%] Built target test_event_bus
+[ 62%] Linking CXX executable test_training_stack
+[ 64%] Linking CXX executable test_m7
+[ 66%] Linking CXX executable test_backbone
+[ 67%] Linking CXX executable test_m6
+[ 67%] Built target test_training_stack
+[ 69%] Linking CXX executable test_plasticity
+[ 69%] Built target test_neurons
+[ 70%] Linking CXX executable test_m9
+[ 72%] Linking CXX executable test_fork
+[ 74%] Linking CXX executable test_basal_ganglia
+[ 75%] Linking CXX executable test_memory_store
+[ 75%] Built target test_plasticity
+[ 77%] Linking CXX executable test_cochlea
+[ 77%] Built target test_self_model
+[ 79%] Linking CXX executable test_cortex
+[ 79%] Built target test_m7
+[ 79%] Built target test_backbone
+[ 79%] Built target test_m6
+[ 80%] Linking CXX executable test_working_memory
+[ 80%] Built target test_m9
+[ 80%] Built target test_cochlea
+[ 80%] Built target test_fork
+[ 80%] Built target test_basal_ganglia
+[ 80%] Built target test_memory_store
+[ 82%] Linking CXX executable test_m3_loop
+[ 82%] Built target test_cortex
+[ 82%] Built target test_working_memory
+[ 83%] Linking CXX executable test_retina
+[ 83%] Built target test_m3_loop
+[ 85%] Linking CXX executable test_thalamus_veto
+[ 87%] Linking CXX executable test_effectors
+[ 87%] Built target test_retina
+[ 87%] Built target test_thalamus_veto
+[ 88%] Linking CXX executable test_binding
+[ 88%] Built target test_effectors
+[ 90%] Linking CXX executable test_hippocampus
+[ 91%] Linking CXX executable test_thalamus_gate
+[ 91%] Built target test_binding
+[ 91%] Built target test_thalamus_gate
+[ 91%] Built target test_hippocampus
+[ 93%] Linking CXX executable test_probe_safety
+[ 93%] Built target test_probe_safety
+[ 95%] Linking CXX executable test_continual_learning
+[ 95%] Built target test_continual_learning
+[ 96%] Linking CXX executable test_m1_loop
+[ 96%] Built target test_m1_loop
+[ 98%] Linking CXX executable test_comprehensive
+[ 98%] Built target test_comprehensive
+[100%] Linking CXX executable abrain_agent
+[100%] Built target abrain_agent

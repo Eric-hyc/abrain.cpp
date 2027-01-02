@@ -1,25 +1,31 @@
 name: abrain.cpp-training
-version: 0.2
-category: notebook
+version: 1.0
+category: training-workspace
 runtime: radeon-cloud
 entry: abrain_training.ipynb
+dependencies: requirements-rocm.txt
+outputs: reports/training_report.json
+noncommercial: true
+
 training:
-  neuron_type: dendritic      # lif | dendritic
+  neuron_type: dendritic      # lif | dendritic | detailed
   backbone: spiking           # spiking | transformer_baseline
-  seq_len: 32768
+  seq_len: 32768              # 32K default; 64K/128K optional
   batch: 4
   max_steps: 20
   lr: 0.001
   curriculum: self_generated
   modulation: [dopamine_rpe, acetylcholine, noradrenaline]
   roundtable_n: 2
-  gpu_budget_hours: 1.0
-gpu_hours_estimate: 1
-training_cpu_minutes: 10
-training_gpu_minutes: 60
-dependencies: requirements-rocm.txt
-outputs: reports/training_report.json
-noncommercial: true
+  gpu_budget_hours: 2.0       # hard cap per run
+  total_gpu_budget_hours: 5.0 # M8.5 total cap
+  checkpoint_every: 5
+  resume: true
+
+budgets:
+  cpu_minutes: 10
+  gpu_minutes: 120
+
 non_goals:
   - 不是发布版智能体
   - 不运行时调用大模型

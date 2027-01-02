@@ -1,40 +1,61 @@
-# M1–M8 综合测评（最终封板门）
+# M1–M8 comprehensive evaluation (final seal gate)
 
-> 不是再跑一遍单元测试。分步封板全过后才做；不过不进 M9。
-> 顶层四目录：framework/、extension/、test/、docs/。
-> M8.5 暂停；圆桌 E1 在 extension/，不阻塞 M1–M8。
+> Not a re-run of unit tests. Only after every stage seal passes.
+> Layout: framework/、extension/、test/、docs/. M8.5 paused;
+> roundtable (E1) lives in extension/ and does not block M1–M8.
 
-## 范围（10 项）
-1. 全链路闭环：视听事件 → 丘脑门控 → 工作记忆/记忆 → 预测/调质 → 动作选择 → 语音/绘画 → 环境反馈 → 自我归属 → 自传记忆 → 探针报告。
-2. 神经元后端替换：同一任务分别跑 LIF 与多房室；框架不崩、接口一致；记录脉冲数、事件稀疏率、延迟、任务完成率、内存。
-3. 长序列与训练：32K/64K/128K smoke；小规模训练从随机初始化收敛；checkpoint/resume；GPU 单次 ≤2h，记录 GPU 小时。
-4. 记忆与课程：5 轮以上对话记忆；重放后新知识保持；旧记忆遗忘率可控；自传复述；课程调度可复现。
-5. 动作与创作：听指令画图并解释；笔触逐步可观测；看自绘结果修正；短对话上下文一致；运行时无大模型调用。
-6. 调质与持续学习：三路调质改变权重/动作；新任务在线适应；旧任务遗忘可控；分叉练习合并/回滚反事实可演示。
-7. 自我与安全：决策可回溯；自我动作预测误差低于环境事件；能报告“我刚才做了什么”；置信度与实际正确率相关；四个安全开关 smoke 通过。
-8. 边界与多环境：单实例稳定区分“我做的/环境发生的”；边界扰动可检测重校准；画室/房间/桌面切换后自我状态可迁移；不含圆桌。
-9. 非目标扫描：无触觉、无味嗅、运行时无大模型调用、不宣称现象意识/人格。
-10. CI 与可复现：GitHub Actions 跑 lint、契约、单元、集成、CPU 综合 smoke 全绿；同一配置重跑结果可复现；证据写入 STATE/LOG。
+## Scope (10 items)
+1. End-to-end loop: audio-visual events -> thalamic gate -> working
+   memory/memory -> prediction/modulation -> action selection ->
+   speech/drawing -> environment feedback -> self-attribution ->
+   autobiography -> probe report.
+2. Neuron backend swap: same task on LIF and dendritic neurons;
+   record spikes, event sparsity, latency, completion rate, memory.
+3. Long sequences and training: 32K/64K/128K smoke; small-scale
+   training converges from random init; checkpoint/resume; GPU <= 2h.
+4. Memory and curriculum: 5+ dialogue turns; new knowledge survives
+   replay; forgetting controllable; autobiography narration;
+   reproducible curriculum scheduling.
+5. Action and creation: draw by instruction and explain; strokes
+   observable step by step; self-correction from self-drawn results;
+   short dialogue context consistent; no LLM calls at runtime.
+6. Modulation and continual learning: three modulation channels change
+   weights/actions; new tasks adapt online; forgetting controllable;
+   fork practice merge / counterfactual rollback demonstrable.
+7. Self and safety: decisions traceable; self-action prediction error
+   below external-event error; report "what I did"; confidence
+   correlates with accuracy; four safety switches pass smoke.
+8. Boundaries and multi-environment: single instance stably separates
+   self-caused from external events; boundary perturbation detected
+   and recalibrated; self-state migrates across studio/room/desktop.
+9. Non-target scan: no touch, no taste/smell, no LLM at runtime, no
+   phenomenal-consciousness claims.
+10. CI and reproducibility: GitHub Actions run lint, contract, unit,
+    integration and CPU comprehensive smoke, all green; same config
+    reproduces; evidence in PROGRESS.md.
 
-## 指标
-闭环延迟、任务完成率；事件稀疏率、每任务脉冲数、突触操作数；
-长序列延迟/内存；训练收敛证据、resume 成功率、GPU 小时；
-记忆保持率、旧任务遗忘率、课程复现性；调质对权重/动作的影响可测；
-自我动作归属正确率、置信度校准误差；安全开关通过率；
-非目标扫描零违规；回归矩阵通过率 100%。
+## Metrics
+Loop latency, task completion rate; event sparsity, spikes per task,
+synapse evaluations; long-sequence latency/memory; training
+convergence, resume success rate, GPU hours; memory retention,
+forgetting rate, curriculum reproducibility; modulation effects on
+weights/actions; self-attribution accuracy, calibration error;
+safety-switch pass rate; non-target violations zero; regression
+matrix pass rate 100%.
 
-## 流程
-1. 冻结 M1–M8 接口与配置（先冻结，再测，不边改边测）。
-2. 跑 M1–M8 回归矩阵。
-3. 跑单实例全链路闭环。
-4. 跑 LIF/多房室后端替换对比。
-5. 跑长序列与训练 smoke。
-6. 跑记忆/课程/调质/自我/安全/边界专项。
-7. 跑非目标扫描。
-8. 生成综合测评报告，写入 docs/STATE.md、docs/LOG.md。
-9. CI 全绿后打综合封板 tag；不过则回退对应阶段修复，不得带病进 M9。
+## Process
+1. Freeze M1–M8 interfaces and configuration first (never test while editing).
+2. Run the M1–M8 regression matrix.
+3. Run the single-instance end-to-end loop.
+4. Run LIF vs dendritic backend comparison.
+5. Run long-sequence and training smoke.
+6. Run memory/curriculum/modulation/self/safety/boundary suites.
+7. Run the non-target scan.
+8. Generate the comprehensive report into docs/PROGRESS.md.
+9. Seal with commit SHA + CI run number (no tags); on failure, fix the
+   responsible stage — never proceed to M9 with a failing seal.
 
-## 报告模板
+## Report template
 ```json
 {
   "evaluation": "M1-M8 comprehensive",
@@ -58,8 +79,3 @@
   "verdict": "pass | fail"
 }
 ```
-
-## 封板门
-全部通过后打 M1–M8 综合封板 tag，冻结框架、神经元、环境、记忆、
-调质、动作、自我、安全接口。M8.5 继续暂停；圆桌 E1 不阻塞；
-M9+ 暂不展开。

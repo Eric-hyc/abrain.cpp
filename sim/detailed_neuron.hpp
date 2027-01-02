@@ -29,11 +29,11 @@ class DetailedNeuron {
             c.na_h += 0.05 * ((c.na_m > 0.5 ? 0.1 : 0.6) - c.na_h);
             c.k_n += 0.05 * ((input_current > 0.5 ? 0.9 : 0.3) - c.k_n);
             c.ca += 0.02 * ((input_current > 0.8 ? 1.0 : 0.0) - c.ca);
-            const double na_current = 3.0 * c.na_m * c.na_h;
-            const double k_current = -1.5 * c.k_n;
-            const double ca_current = 0.8 * c.ca;
+            const double na_current = 8.0 * c.na_m * c.na_h;
+            const double k_current = -3.0 * c.k_n;
+            const double ca_current = 2.0 * c.ca;
             c.potential += c.conductance * (na_current + k_current + ca_current + input_current)
-                           - 0.1 * (c.potential + 65.0);
+                           - 0.01 * (c.potential + 65.0);
             total += c.potential;
         }
         if (total / static_cast<double>(compartments_.size()) > -20.0) {

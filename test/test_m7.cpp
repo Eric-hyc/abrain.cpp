@@ -4,8 +4,8 @@
 #include "core/event_bus.hpp"
 #include "core/modulation.hpp"
 #include "../extension/other_model.hpp"
+#include "env/adapters.hpp"
 #include "../extension/roundtable.hpp"
-#include "framework/env/adapters.hpp"
 
 using namespace abrain;
 using namespace abrain::sim;

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b1020"/>
+  <text x="60" y="110" font-family="sans-serif" font-size="56" font-weight="bold" fill="#7dd3fc">abrain.cpp training</text>
+  <text x="60" y="165" font-family="sans-serif" font-size="28" fill="#e2e8f0">Radeon Cloud 训练工作区模板 · M8.5 v1.0</text>
+  <text x="60" y="215" font-family="sans-serif" font-size="20" fill="#94a3b8">Public · non-commercial · no LLM at runtime · no touch</text>
+  <g font-family="sans-serif" font-size="20" fill="#e2e8f0">
+    <rect x="60" y="260" width="250" height="120" rx="12" fill="#1e293b"/><text x="85" y="305">1. 环境检查</text><text x="85" y="335" fill="#94a3b8">ROCm / PyTorch / GPU</text><text x="85" y="365" fill="#94a3b8">CPU fallback</text>
+    <rect x="350" y="260" width="250" height="120" rx="12" fill="#1e293b"/><text x="375" y="305">2. 神经元切换</text><text x="375" y="335" fill="#94a3b8">LIF / 多房室树突</text><text x="375" y="365" fill="#94a3b8">事件驱动稀疏</text>
+    <rect x="640" y="260" width="250" height="120" rx="12" fill="#1e293b"/><text x="665" y="305">3. 训练循环</text><text x="665" y="335" fill="#94a3b8">checkpoint / resume</text><text x="665" y="365" fill="#94a3b8">GPU ≤ 1–2h</text>
+    <rect x="930" y="260" width="210" height="120" rx="12" fill="#1e293b"/><text x="955" y="305">4. 报告</text><text x="955" y="335" fill="#94a3b8">training_report.json</text><text x="955" y="365" fill="#94a3b8">GPU 小时记录</text>
+  </g>
+  <text x="60" y="470" font-family="sans-serif" font-size="22" fill="#fbbf24">打开 Notebook → Run All → CPU tiny ≤10 min · GPU ≤1–2h</text>
+  <text x="60" y="520" font-family="sans-serif" font-size="20" fill="#94a3b8">github.com/Eric-hyc/abrain.cpp · templates/radeon_cloud/</text>
+  <text x="60" y="575" font-family="sans-serif" font-size="18" fill="#64748b">仿生神经元 · 预测误差 · 海马睡眠重放 · 调质门控 · 圆桌</text>
+</svg>
